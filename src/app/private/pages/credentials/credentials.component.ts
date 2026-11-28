@@ -26,7 +26,7 @@ import { openApiCredentials } from './api-credentials-modal.component';
     <div class="row btn-page">
       <div class="col-lg-10 col-xl-8">
         <div class="card">
-          <app-page-header icon="icon-key" title="CREDENCIALES DE LA API" subtitle="La clave y el secreto con los que su sistema usa la API"></app-page-header>
+          <app-page-header icon="icon-unlock" title="CREDENCIALES DE LA API" subtitle="La clave y el secreto con los que su sistema usa la API"></app-page-header>
           <div class="card-body">
             @if (!context.tenant()) {
             <app-portal-empty icon="icon-briefcase" title="Su cuenta aún no tiene empresas vinculadas"

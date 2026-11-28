@@ -24,7 +24,7 @@ interface Shortcut {
 const SHORTCUTS: Shortcut[] = [
   { label: 'Comprobantes', description: 'Facturas, boletas, notas y guías con su PDF, XML y CDR', icon: 'icon-file-text', url: '/private/documents' },
   { label: 'Uso del mes', description: 'Comprobantes emitidos y el cupo de su plan', icon: 'icon-bar-chart-2', url: '/private/usage' },
-  { label: 'Credenciales de la API', description: 'Regenerar la clave y el secreto de la API', icon: 'icon-key', url: '/private/credentials' }
+  { label: 'Credenciales de la API', description: 'Regenerar la clave y el secreto de la API', icon: 'icon-unlock', url: '/private/credentials' }
 ];
 
 /**

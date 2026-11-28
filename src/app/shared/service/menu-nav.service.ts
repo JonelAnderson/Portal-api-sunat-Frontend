@@ -12,7 +12,7 @@ export const PORTAL_MENU: NavigationItem[] = [
       { id: 'home', title: 'Inicio', type: 'item', url: '/private/home', icon: 'icon-home', breadcrumbs: true },
       { id: 'documents', title: 'Comprobantes', type: 'item', url: '/private/documents', icon: 'icon-file-text', breadcrumbs: true },
       { id: 'usage', title: 'Uso del mes', type: 'item', url: '/private/usage', icon: 'icon-bar-chart-2', breadcrumbs: true },
-      { id: 'credentials', title: 'Credenciales de la API', type: 'item', url: '/private/credentials', icon: 'icon-key', breadcrumbs: true },
+      { id: 'credentials', title: 'Credenciales de la API', type: 'item', url: '/private/credentials', icon: 'icon-unlock', breadcrumbs: true },
       { id: 'account', title: 'Mi cuenta', type: 'item', url: '/private/account', icon: 'icon-user', breadcrumbs: true }
     ]
   }
