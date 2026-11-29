@@ -125,10 +125,28 @@ function sunatNotes(value: unknown): string[] {
   return [`Observación de SUNAT: ${str(value)}`];
 }
 
+/**
+ * Totales con el mismo vocabulario que el detalle de venta del ERP: Subtotal (la base, sin IGV), IGV y Total. La API devuelve
+ * además `sub_total` (la base más impuestos, igual al total sin descuentos ni anticipos), `total_impuestos` (igual al IGV si no hay otros
+ * tributos) y `gravadas` (igual a la base si todo es gravado): se ocultan solo cuando repiten otro renglón, para no mostrar "Subtotal"
+ * con dos significados. Lo que aporta (exoneradas, descuentos, ICBPER, anticipos…) se muestra igual.
+ */
+const TOTALS_LABELS: Record<string, string> = { valor_venta: 'Subtotal' };
+
+function sameAmount(a: unknown, b: unknown): boolean {
+  return typeof a === 'number' && typeof b === 'number' && Math.abs(a - b) < 0.005;
+}
+
 function totals(value: unknown, currency: string): ViewItem[] {
-  return Object.entries(obj(value)).filter(([, v]) => v != null && v !== '').map(([k, v]) => {
+  const t = obj(value);
+  const repeats = (k: string): boolean =>
+    (k === 'sub_total' && sameAmount(t[k], t['total'])) ||
+    (k === 'total_impuestos' && sameAmount(t[k], t['igv'])) ||
+    (k === 'gravadas' && sameAmount(t[k], t['valor_venta']));
+  return Object.entries(t).filter(([k, v]) => v != null && v !== '' && !repeats(k)).map(([k, v]) => {
     const isPercent = k.startsWith('porcentaje');
-    return item(label(k), typeof v === 'number' ? (isPercent ? percent(v) : money(v, currency)) : cell(k, v));
+    const text = TOTALS_LABELS[k] ?? label(k);
+    return item(text, typeof v === 'number' ? (isPercent ? percent(v) : money(v, currency)) : cell(k, v));
   });
 }
 
