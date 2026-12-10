@@ -1,5 +1,4 @@
 import { Component } from '@angular/core';
-import { Location } from '@angular/common';
 import { Router } from '@angular/router';
 
 @Component({
@@ -8,11 +7,9 @@ import { Router } from '@angular/router';
   styleUrls: ['./not-found.component.scss'],
 })
 export class NotFoundComponent {
-  constructor(private _router: Router, private location: Location) {}
-
-  /** Volver a la pantalla anterior (sin `javascript:` en el enlace: la CSP lo bloquea). */
-  back(): void {
-    this.location.back();
+  constructor(private _router: Router) {}
+  goBack(): void {
+    window.history.back();
   }
 
   goToPage(path: string): void {
